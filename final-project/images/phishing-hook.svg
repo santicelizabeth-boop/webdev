@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" width="480" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAFBFE"/>
+      <stop offset="1" stop-color="#E6EBF8"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9A8B"/>
+      <stop offset="0.55" stop-color="#FF6252"/>
+      <stop offset="1" stop-color="#E8392B"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB3A7"/>
+      <stop offset="1" stop-color="#FF6A59"/>
+    </linearGradient>
+    <linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="360" y2="0">
+      <stop offset="0" stop-color="#E9EDF5"/>
+      <stop offset="0.3" stop-color="#7F8AA3"/>
+      <stop offset="0.55" stop-color="#2A3248"/>
+      <stop offset="0.8" stop-color="#B9C2D6"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#DCE6FF" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#8EA8F5" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="blueglass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6F8CFF"/>
+      <stop offset="1" stop-color="#1B2FC4"/>
+    </linearGradient>
+    <radialGradient id="bead" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#FFC1B8"/>
+      <stop offset="1" stop-color="#F04A3B"/>
+    </radialGradient>
+    <linearGradient id="arrow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9DEEA"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="440" fill="url(#bg)"/>
+
+  <!-- floor shadows -->
+  <ellipse cx="250" cy="395" rx="170" ry="16" fill="#1B2FC4" opacity="0.18" filter="url(#soft)"/>
+
+  <!-- blue wire (behind envelope) -->
+  <path d="M20 270 C0 175 130 140 160 240 C185 320 285 350 360 285 C420 235 440 180 480 190" fill="none" stroke="#1B2FC4" stroke-width="13" stroke-linecap="round"/>
+  <path d="M22 262 C8 185 125 152 154 236 C182 312 282 342 358 277 C416 230 438 186 476 196" fill="none" stroke="#7F9BFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- glass sphere (left) -->
+  <circle cx="105" cy="205" r="62" fill="url(#glass)" stroke="#9DB3F7" stroke-width="2"/>
+  <ellipse cx="85" cy="178" rx="26" ry="14" fill="#FFFFFF" opacity="0.7" transform="rotate(-30 85 178)"/>
+
+  <!-- blue lens shapes -->
+  <ellipse cx="95" cy="335" rx="38" ry="52" fill="url(#blueglass)" transform="rotate(-18 95 335)"/>
+  <ellipse cx="82" cy="318" rx="10" ry="20" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 82 318)"/>
+  <ellipse cx="425" cy="290" rx="34" ry="46" fill="url(#blueglass)" transform="rotate(20 425 290)"/>
+  <ellipse cx="438" cy="115" rx="26" ry="38" fill="url(#glass)" stroke="#9DB3F7" stroke-width="2" transform="rotate(20 438 115)"/>
+
+  <!-- envelope -->
+  <g transform="rotate(-14 240 290)">
+    <rect x="132" y="222" width="216" height="140" rx="14" fill="url(#coral)"/>
+    <path d="M132 236 Q132 222 146 222 H334 Q348 222 348 236 L240 304 Z" fill="url(#flap)"/>
+    <path d="M132 236 L240 304 L348 236" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.55"/>
+    <path d="M136 356 L222 290 M344 356 L258 290" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+    <rect x="140" y="228" width="200" height="6" rx="3" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+
+  <!-- chrome hook, in front of the envelope -->
+  <path d="M338 52 L328 190 C322 288 236 302 222 242" fill="none" stroke="url(#chrome)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="338" cy="34" r="17" fill="none" stroke="url(#chrome)" stroke-width="8"/>
+  <path d="M341 62 L333 188" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <path d="M213 246 Q213 214 225 190 Q232 218 232 246 Z" fill="url(#chrome)"/>
+  <path d="M219 238 Q219 216 226 202" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- coral bead -->
+  <circle cx="198" cy="378" r="19" fill="url(#bead)"/>
+  <ellipse cx="192" cy="371" rx="6" ry="4" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- cursor arrow -->
+  <g transform="translate(350 296) rotate(-8) scale(0.95)">
+    <path d="M6 8 L6 108 L32 84 L54 128 L74 118 L52 76 L88 76 Z" fill="#A9B2C7"/>
+    <path d="M0 0 L0 100 L26 76 L48 120 L68 110 L46 68 L82 68 Z" fill="url(#arrow)" stroke="#C3CAD9" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M6 12 L6 88" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  </g>
+</svg>

@@ -1,0 +1,223 @@
+/* Bait Check - IS/IT 111 Final Project
+   Palette: --paper #F2F5FC, --ink #0E1530, --cobalt #2340D9, --alarm #D93A2B, --coral #FF6B5B, --marker #FFD6CF */
+
+:root {
+  --paper: #F2F5FC;
+  --white: #FFFFFF;
+  --ink: #0E1530;
+  --ink-soft: #444D6B;
+  --cobalt: #2340D9;
+  --cobalt-dark: #1A2FA3;
+  --alarm: #D93A2B;
+  --coral: #FF6B5B;
+  --marker: #FFD6CF;
+  --line: #CDD5EC;
+  --radius: 8px;
+  --font-head: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Public Sans", "Segoe UI", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--cobalt-dark); text-underline-offset: 3px; }
+a:hover { color: var(--alarm); }
+
+:focus-visible { outline: 3px solid var(--alarm); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+  color: var(--ink);
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0 0 1em; max-width: 68ch; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--white); padding: 0.6rem 1rem; z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+.wrap { width: min(1080px, 92%); margin: 0 auto; }
+
+/* ---------- Header and navigation ---------- */
+.site-header { background: var(--ink); color: var(--white); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.5rem 2rem; padding: 0.9rem 0;
+}
+.brand {
+  font-family: var(--font-head); font-weight: 800; font-size: 1.3rem;
+  color: var(--white); text-decoration: none;
+}
+.brand span { color: var(--coral); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.site-nav a {
+  display: block; padding: 0.45rem 0.9rem; border-radius: var(--radius);
+  color: var(--white); text-decoration: none; font-weight: 600;
+  transition: background 0.2s;
+}
+.site-nav a:hover { background: var(--cobalt); color: var(--white); }
+.site-nav a.active { background: var(--coral); color: var(--ink); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 3.5rem 0 3rem; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; }
+.hero p.lead { font-size: 1.2rem; color: var(--ink-soft); }
+.page-title { padding: 3rem 0 1rem; }
+.page-title p { font-size: 1.15rem; color: var(--ink-soft); }
+
+.button {
+  display: inline-block; background: var(--cobalt); color: var(--white);
+  padding: 0.75rem 1.4rem; border-radius: var(--radius);
+  font-weight: 700; text-decoration: none; transition: background 0.2s;
+}
+.button:hover { background: var(--alarm); color: var(--white); }
+
+/* ---------- The annotated message (signature element) ---------- */
+.message {
+  background: var(--white); border: 2px solid var(--ink); border-radius: 14px;
+  padding: 1.2rem 1.3rem; box-shadow: 6px 6px 0 var(--ink);
+  counter-reset: flag; font-size: 1rem; line-height: 1.6;
+}
+.message .from { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.6rem; }
+.message p { margin: 0 0 0.7em; }
+.message p:last-child { margin-bottom: 0; }
+.flag {
+  background: var(--marker); color: var(--ink); padding: 0 0.15em;
+  border-bottom: 3px solid var(--alarm); counter-increment: flag;
+}
+.flag::after {
+  content: counter(flag); display: inline-block; vertical-align: super;
+  font-size: 0.7rem; font-weight: 800; background: var(--alarm); color: var(--white);
+  border-radius: 50%; width: 1.3em; height: 1.3em; line-height: 1.3em;
+  text-align: center; margin-left: 0.2em;
+}
+.legend { margin: 1.2rem 0 0; padding-left: 1.3rem; font-size: 0.97rem; }
+.legend li { margin-bottom: 0.45rem; padding-left: 0.2rem; }
+
+/* ---------- Sections ---------- */
+section { padding: 2.5rem 0; }
+.band { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.3rem; border-top: 5px solid var(--cobalt);
+}
+.card.warn { border-top-color: var(--alarm); }
+.card h3 { margin-bottom: 0.4rem; }
+.card p { margin: 0; font-size: 0.98rem; }
+.band .card { background: var(--paper); }
+
+.objectives { padding-left: 1.2rem; }
+.objectives li { margin-bottom: 0.5rem; }
+
+.callout {
+  border-left: 6px solid var(--alarm); background: var(--white);
+  padding: 1rem 1.3rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.5rem 0;
+}
+.callout p { margin: 0; }
+.callout strong { color: var(--alarm); }
+
+dl.tactics { display: grid; gap: 1rem; margin: 0; }
+dl.tactics div { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; }
+dl.tactics dt { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; }
+dl.tactics dd { margin: 0.25rem 0 0; }
+
+.split { display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; align-items: start; }
+
+/* ---------- Table ---------- */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--white); min-width: 560px; }
+caption { text-align: left; font-weight: 700; padding: 0 0 0.6rem; }
+th, td { text-align: left; padding: 0.8rem 1rem; border: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--ink); color: var(--white); }
+tbody th { background: var(--paper); width: 22%; }
+td.real { border-left: 5px solid var(--cobalt); }
+td.scam { border-left: 5px solid var(--alarm); }
+
+/* ---------- Checklist and steps ---------- */
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li {
+  position: relative; padding: 0.7rem 1rem 0.7rem 2.8rem; margin-bottom: 0.5rem;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.checklist li::before {
+  content: ""; position: absolute; left: 1rem; top: 1.05rem;
+  width: 1rem; height: 1rem; border: 2px solid var(--alarm); border-radius: 3px;
+}
+
+ol.steps { padding-left: 1.4rem; }
+ol.steps li { margin-bottom: 0.8rem; padding-left: 0.3rem; }
+ol.steps li::marker { font-weight: 800; color: var(--alarm); }
+
+.refs li { margin-bottom: 0.6rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--ink); color: var(--white); padding: 2rem 0; margin-top: 2rem; font-size: 0.95rem; }
+.site-footer p { margin: 0 0 0.3em; max-width: none; }
+.site-footer a { color: #FFB3A8; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 820px) {
+  .hero .wrap, .split { grid-template-columns: 1fr; }
+  .hero { padding-top: 2rem; }
+  body { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Illustration ---------- */
+.illustration { margin-top: 2rem; border: 2px solid var(--ink); border-radius: 14px; width: 100%; max-width: 400px; height: auto; }
+
+/* ---------- Team page ---------- */
+.team-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.member { background: var(--white); border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); }
+.member img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-bottom: 2px solid var(--ink); }
+.member-info { padding: 1.1rem 1.3rem 1.3rem; }
+.member-info h3 { margin-bottom: 0.7rem; }
+dl.info { margin: 0; display: grid; gap: 0.6rem; }
+dl.info dt { font-size: 0.85rem; color: var(--ink-soft); font-weight: 600; }
+dl.info dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- Hover effects on containers ---------- */
+.card, .message, .member, dl.tactics div, .checklist li, .callout, .illustration {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.card:hover, dl.tactics div:hover, .checklist li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(14, 21, 48, 0.16);
+  border-color: var(--cobalt);
+}
+.card.warn:hover { border-color: var(--alarm); }
+.message:hover, .member:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0 var(--coral);
+}
+.callout:hover { transform: translateX(6px); box-shadow: 0 10px 22px rgba(14, 21, 48, 0.14); }
+.illustration:hover { transform: rotate(-1.5deg) scale(1.02); box-shadow: 8px 8px 0 var(--cobalt); }
+tbody tr:hover th, tbody tr:hover td { background: var(--marker); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, dl.tactics div:hover, .checklist li:hover,
+  .message:hover, .member:hover, .callout:hover, .illustration:hover { transform: none; }
+}
